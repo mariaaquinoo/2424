@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>San Valentín 💖</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: 'Quicksand', sans-serif;
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+      padding: 20px;
+      background-color: #ffd9e8; /* fondo rosa claro */
+    }
+
+    h1, h2, p {
+      margin: 10px 0;
+    }
+
+    button {
+      width: 60px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0;
+      margin: 10px;
+      font-size: 20px;
+      cursor: pointer;
+      border: none;
+      border-radius: 15px;
+      background-color: #ff6699; /* rosa oscuro */
+      color: #fff;
+      transition: 0.3s;
+      position: relative;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    button:hover { background-color: #ff4d85; }
+
+    #display {
+      margin-top: 15px;
+      font-size: 24px;
+      letter-spacing: 5px;
+      color: #333;
+    }
+
+    #carta, #final {
+      display: none;
+      margin-top: 30px;
+      max-width: 500px;
+      background-color: #ff99b3;
+      padding: 20px;
+      border-radius: 15px;
+      color: #fff;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .corazon {
+      position: absolute;
+      color: #ff1a75;
+      font-size: 24px;
+      animation: caer 5s linear infinite;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    @keyframes caer {
+      0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    input { 
+      padding: 10px; 
+      font-size: 18px; 
+      border-radius: 10px; 
+      border: none; 
+      margin-top: 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Paso 1: pregunta inicial -->
+<div id="inicio">
+  <h1>💖 ¡Hola! 💖</h1>
+  <p>Antes de comenzar, decime:</p>
+  <p>¿Qué fecha es hoy?</p>
+  <p>¿Qué mes estamos?</p>
+  <button onclick="mostrarTeclado()">¡Voy a escribir la fecha!</button>
+</div>
+
+<!-- Paso 2: teclado de contraseña -->
+<div id="teclado" style="display:none;">
+  <p>Ingresa la fecha (DDMM):</p>
+  <div id="display"></div>
+  <div style="display: grid; grid-template-columns: repeat(3, 60px); grid-gap: 10px; justify-content: center;">
+    <button onclick="agregarNumero('1')">1</button>
+    <button onclick="agregarNumero('2')">2</button>
+    <button onclick="agregarNumero('3')">3</button>
+    <button onclick="agregarNumero('4')">4</button>
+    <button onclick="agregarNumero('5')">5</button>
+    <button onclick="agregarNumero('6')">6</button>
+    <button onclick="agregarNumero('7')">7</button>
+    <button onclick="agregarNumero('8')">8</button>
+    <button onclick="agregarNumero('9')">9</button>
+    <button onclick="borrar()">C</button>
+    <button onclick="agregarNumero('0')">0</button>
+    <button onclick="reiniciar()">↺</button>
+  </div>
+</div>
+
+<!-- Paso 3: carta -->
+<div id="carta">
+  <h2>Feliz Día de San Valentín 💖</h2>
+  <p>
+    Sé que podés sentir cuánto cariño te tengo, incluso estando lejos. Estoy agradecida de que la vida nos haya hecho coincidir y de tenerte en mi vida. Me encanta cómo siempre sabés qué decir para hacerme sentir bien, y gracias por hacer todo más fácil y lindo. Me gusta mucho lo que se está dando entre nosotros y cómo podemos estar cerca aunque haya distancia. Sos de esas personas que hacen que todo sea más simple y divertido. Te amo mucho.<br>
+    Xoxo
+  </p>
+  <button onclick="mostrarFinal()">Siguiente</button>
+</div>
+
+<!-- Paso 4: final con XO y corazones -->
+<div id="final">
+  <h2>XO, XO 💖💖</h2>
+</div>
+
+<script>
+let codigoIngresado = '';
+
+function mostrarTeclado() {
+  document.getElementById('inicio').style.display = 'none';
+  document.getElementById('teclado').style.display = 'block';
+}
+
+function agregarNumero(num) {
+  if(codigoIngresado.length < 4) {
+    codigoIngresado += num;
+    document.getElementById('display').innerText = '*'.repeat(codigoIngresado.length);
+  }
+  if(codigoIngresado === '1402') {
+    mostrarCarta();
+  }
+}
+
+function borrar() {
+  codigoIngresado = codigoIngresado.slice(0, -1);
+  document.getElementById('display').innerText = '*'.repeat(codigoIngresado.length);
+}
+
+function reiniciar() {
+  codigoIngresado = '';
+  document.getElementById('display').innerText = '';
+}
+
+function mostrarCarta() {
+  document.getElementById('teclado').style.display = 'none';
+  document.getElementById('carta').style.display = 'block';
+}
+
+function mostrarFinal() {
+  document.getElementById('carta').style.display = 'none';
+  document.getElementById('final').style.display = 'block';
+  iniciarCorazones();
+}
+
+function iniciarCorazones() {
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.classList.add('corazon');
+    heart.innerText = '💖';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+    heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
